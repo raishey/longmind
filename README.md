@@ -1,4 +1,4 @@
-# Longmind
+# <img src="assets/longmind-icon.svg" alt="Longmind logo" width="44" align="absmiddle" /> Longmind
 
 > An open Markdown second brain: capture notes over time into a living wiki and permanent archive. Works with any AI agent, local model, GitHub, or Obsidian.
 
