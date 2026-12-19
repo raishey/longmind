@@ -80,7 +80,7 @@ Links point to the file in `archive/` where the original will live after process
 1. **Never delete originals.** Processed files are moved from `raw/` to `archive/`, never deleted.
 2. **The archive is immutable.** Files in `archive/` are never edited, renamed, or removed.
 3. **Read, then merge, before creating.** Read `wiki/index.md` and existing pages first, and merge into existing topics instead of creating duplicates.
-4. **Commit after meaningful changes.** Each processing pass ends in one clear commit so every change can be reviewed or reverted.
+4. **Cite every claim via `## Sources` and commit after meaningful changes.** Every touched wiki or project page ends with a `## Sources` footer linking to the archived originals, and each processing pass ends in one clear commit so every change can be reviewed or reverted.
 5. **Preserve the user's voice and log uncertainty.** Keep distinctive phrasing. When a new note contradicts an existing statement, do not silently erase the old one: record the dated update and log the conflict under `## Open Questions`.
 
 ## 10. Obsidian compatibility

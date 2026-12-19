@@ -17,3 +17,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Versioning and upgrade conventions: a single-line `VERSION` file, version headers in `CONVENTIONS.md` and every prompt, Semantic Versioning rules, a template-managed vs. user-owned file boundary, and a preserved `user-custom` block in `CONVENTIONS.md`.
 - MIT License.
 - Public documentation in `README.md`: hero with badges and a **Use this template** link, file-over-app rationale, folder map, 2-minute quickstart, copy-pasteable quickstarts for Grok Bot, Claude Code/Cowork/Cursor, Hermes and local models, and Obsidian, a note on the future hosted "Max" edition, the five safety invariants, a "First 5 Minutes" worked example, the prompts reference, and versioning and upgrade guidance.
+- Official Grok Bot Store template launch: [Longmind on the Grok Bot Store](https://x.ai/bot/ot6fGrNnyAY5_R6iWWAo8), linked from `README.md`.

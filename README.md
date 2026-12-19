@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Template v1.0.0](https://img.shields.io/badge/Template-v1.0.0-blue.svg)](./CHANGELOG.md)
 
-**[Use this template](https://github.com/raishey/longmind/generate)** to create your own Longmind repository.
+**[Use this template](https://github.com/raishey/longmind/generate)** to create your own Longmind repository on GitHub, or **[Install on Grok Bot Store](https://x.ai/bot/ot6fGrNnyAY5_R6iWWAo8)** to use Longmind from chat.
 
 ## Why Longmind (file-over-app)
 
@@ -38,13 +38,13 @@ The full rules live in [`CONVENTIONS.md`](./CONVENTIONS.md). Every agent starts 
 
 ## Pick your runner
 
-### Grok Bot (fastest, coming soon to the Grok Bot Store)
+### Grok Bot (fastest)
 
-The official **Longmind** bot for Grok Bot is on its way to the Grok Bot Store. It will handle first-run onboarding, capture notes and files from chat, merge them into your wiki automatically (or show proposed changes first in suggest-and-confirm mode), and optionally sweep `raw/` each evening.
+The official **Longmind** bot is available on the Grok Bot Store. It handles first-run onboarding, captures notes and files from chat, merges them into your wiki automatically (or shows proposed changes first in suggest-and-confirm mode), and can optionally sweep `raw/` each evening.
 
-Grok Bot Store link: *(Grok Bot Store link coming in v1.0.0)*
+**[Install Longmind on the Grok Bot Store](https://x.ai/bot/ot6fGrNnyAY5_R6iWWAo8)**
 
-Until then, use any of the runners below. They all work on the same repository.
+Your notes stay in your own private GitHub repository, so you can also use any of the runners below on the same files.
 
 ### Claude Code / Cowork / Cursor
 
