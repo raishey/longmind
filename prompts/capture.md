@@ -1,4 +1,4 @@
-<!-- longmind-prompt: capture | version: 1.0.0 -->
+<!-- longmind-prompt: capture | version: 1.1.0 -->
 # Capture
 
 Save new input into `raw/` exactly as given, so it can be processed later.
@@ -27,6 +27,8 @@ Save new input into `raw/` exactly as given, so it can be processed later.
 
 6. Leave a blank line between the metadata lines and the body. Omit the `Source:` line when there is no source.
 7. Commit with the message `longmind: capture <file name>` and push if a remote exists and pushing is allowed.
+
+**ADR captures.** A coding agent recording an Architecture Decision Record writes a structured capture named `raw/YYYY-MM-DD-adr-<project-slug>-<slug>.md` instead of a verbatim note. Follow [`adr.md`](./adr.md) for its template, file name, and commit message. It is published later by [`process.md`](./process.md).
 
 ## Hard Invariants
 

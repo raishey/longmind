@@ -11,6 +11,7 @@ These prompts tell any AI agent or local model how to work with a Longmind vault
 | [`query.md`](./query.md) | Answer a question from the vault with citations. |
 | [`lint.md`](./lint.md) | Audit the vault for broken links, missing index entries, backlog, and missing sources. |
 | [`upgrade-check.md`](./upgrade-check.md) | Check for a newer template version and propose an opt-in upgrade. |
+| [`adr.md`](./adr.md) | Record, publish, and consult optional per-project Architecture Decision Records (ADRs) captured in `raw/`. |
 
 ## Structure
 

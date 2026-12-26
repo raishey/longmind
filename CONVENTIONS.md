@@ -1,4 +1,4 @@
-<!-- longmind-template: 1.0.0 -->
+<!-- longmind-template: 1.1.0 -->
 # Longmind Conventions
 
 This file is the canonical vault contract for a Longmind second brain. Every prompt in `prompts/` follows these rules. If a prompt and this file ever disagree, this file wins.
@@ -9,7 +9,7 @@ This file is the canonical vault contract for a Longmind second brain. Every pro
 | --- | --- | --- |
 | `raw/` | Inbox. Unprocessed captures land here. | Files are Markdown named `YYYY-MM-DD-<slug>.md`. Attachments go in `raw/assets/`. `raw/README.md` is never processed. |
 | `wiki/` | Living knowledge. One topic per page. | Flat (no subfolders). Lowercase kebab-case filenames. Listed in `wiki/index.md`. |
-| `projects/` | Active work with a goal and a history. | One folder per project: `projects/<project-slug>/README.md`. |
+| `projects/` | Active work with a goal and a history. | One folder per project: `projects/<project-slug>/README.md`. A project may also keep optional ADRs in `projects/<project-slug>/adr/` (section 6). |
 | `archive/` | Permanent record of every processed original. | Files are moved here from `raw/`, never edited, never deleted. |
 
 Flow: a capture is written to `raw/`, processed into `wiki/` and `projects/`, and the original is moved into `archive/`.
@@ -56,6 +56,18 @@ Each project lives at `projects/<project-slug>/README.md`:
 - `## Decisions`: dated bullets, newest last, in the form `- YYYY-MM-DD: <decision>.`
 - `## Open Questions`: unresolved questions (omit the section if there are none).
 - Mandatory `## Sources` footer.
+
+### Architecture Decision Records (optional)
+
+A project that is maintained with coding agents may keep formal Architecture Decision Records (ADRs) in an optional `projects/<project-slug>/adr/` folder. The full protocol is in [`prompts/adr.md`](./prompts/adr.md).
+
+- **Write flow:** coding agents write new or superseding ADR drafts to `raw/YYYY-MM-DD-adr-<project-slug>-<slug>.md` using the Nygard template (`**Date:**`, `**Status:**`, `**Project:**`, `**Recorded by:**`, optional `**Supersedes:**` and `**Consulted ADRs:**`, then `## Context`, `## Decision`, `## Consequences`, and optionally `## Code Pointers`). They do not write ADRs directly under `projects/<project-slug>/adr/`.
+- **Published ADRs:** processing promotes each capture to `projects/<project-slug>/adr/YYYY-MM-DD-<slug>.md`, preserving the exact `YYYY-MM-DD-<slug>.md` filename and the Nygard sections so `// adr: see YYYY-MM-DD-slug` comments in source code never break. It adds the standard `## Sources` footer pointing to `../../../archive/YYYY-MM-DD-adr-<project-slug>-<slug>.md`, then moves the capture byte-for-byte to `archive/`.
+- **Index:** `projects/<project-slug>/adr/index.md` lists every published ADR between `<!-- ADRS_START -->` and `<!-- ADRS_END -->`, newest first, as `- [YYYY-MM-DD-slug](./YYYY-MM-DD-slug.md) — **<Status>** — One-line summary.` `projects/<project-slug>/README.md` links `[ADRs](./adr/index.md)`.
+- **Activity log:** `projects/<project-slug>/adr/log.md` is an append-only list of dated lines, `- YYYY-MM-DD HH:MM <TZ> | <agent> | <action> | <target> | <note>`.
+- **Superseding:** the replacement capture names the older ADR with `**Supersedes:** YYYY-MM-DD-old-slug`. Processing changes the older ADR's `**Status:**` to `Superseded by [YYYY-MM-DD-new-slug](./YYYY-MM-DD-new-slug.md)` and updates its index entry. Superseded ADRs are never deleted.
+- **Sources exemption:** `adr/index.md` and `adr/log.md` are maintained by processing rather than promoted from a capture, so they do not need a `## Sources` footer. Published `adr/YYYY-MM-DD-*.md` files do need one.
+- **Links:** from `projects/<project-slug>/adr/`, use `../README.md` for the project, `./YYYY-MM-DD-slug.md` for sibling ADRs, and `../../../wiki/<topic>.md` for wiki pages.
 
 ## 7. Sources footer
 
