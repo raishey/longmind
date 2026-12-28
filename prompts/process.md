@@ -28,6 +28,7 @@ Garden unprocessed notes in `raw/` into the living `wiki/` and `projects/`, then
 ## Hard Invariants
 
 - Never delete a note. Processed notes are moved to `archive/`.
+- Never move, rename, or delete files in `raw/assets/`. Archived notes link to them there.
 - Never edit, rename, or delete anything in `archive/`.
 - Never overwrite an archive file.
 - Read `wiki/index.md` before creating any page; merge instead of duplicating.

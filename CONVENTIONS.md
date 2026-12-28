@@ -29,7 +29,7 @@ Flow: a capture is written to `raw/`, processed into `wiki/` and `projects/`, an
   - From `projects/<slug>/README.md`: `[Topic](../../wiki/topic.md)`
   - From `raw/README.md`: `[process](../prompts/process.md)`
 - Do **not** use `[[wikilinks]]`, `![[embeds]]`, YAML frontmatter, or tag clouds. These break rendering on GitHub or tie the vault to one app.
-- Keep captured images and attachments in `raw/assets/` and reference them with relative paths.
+- Keep captured images and attachments in `raw/assets/`. They stay there when the note is archived. Link them as `../raw/assets/<file>` from `raw/`, `archive/`, and `wiki/`, so the link still works after a note moves from `raw/` to `archive/`. From `projects/<slug>/`, use `../../raw/assets/<file>`.
 
 ## 4. `wiki/index.md`
 
