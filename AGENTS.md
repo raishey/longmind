@@ -26,6 +26,7 @@ Do not invent rules that conflict with `CONVENTIONS.md`. If the repository owner
 | Answer a question from the vault | [`prompts/query.md`](./prompts/query.md) |
 | Check the vault for broken links or drift | [`prompts/lint.md`](./prompts/lint.md) |
 | Check for a newer template version | [`prompts/upgrade-check.md`](./prompts/upgrade-check.md) |
+| Record, publish, or consult Architecture Decision Records (ADRs) for a project | [`prompts/adr.md`](./prompts/adr.md) |
 
 An index of the prompts is in [`prompts/README.md`](./prompts/README.md).
 
@@ -33,5 +34,5 @@ An index of the prompts is in [`prompts/README.md`](./prompts/README.md).
 
 - If the repository has a remote, update from it before writing.
 - Make one commit per meaningful unit of work (for example, one processing pass).
-- Use the commit message format given by the prompt, starting with `longmind:`.
+- Use the commit message format given by the prompt, starting with `longmind:`. A coding agent capturing an ADR in the vault may instead use `adr(<project-slug>): capture YYYY-MM-DD-<slug>`.
 - Push after committing when a remote exists and the owner has allowed pushing.

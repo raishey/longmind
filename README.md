@@ -3,7 +3,7 @@
 > An open Markdown second brain: capture notes over time into a living wiki and permanent archive. Works with any AI agent, local model, GitHub, or Obsidian.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
-[![Template v1.0.0](https://img.shields.io/badge/Template-v1.0.0-blue.svg)](./CHANGELOG.md)
+[![Template v1.1.0](https://img.shields.io/badge/Template-v1.1.0-blue.svg)](./CHANGELOG.md)
 
 **[Use this template](https://github.com/raishey/longmind/generate)** to create your own Longmind repository on GitHub, or **[Install on Grok Bot Store](https://x.ai/bot/ot6fGrNnyAY5_R6iWWAo8)** to use Longmind from chat.
 
@@ -19,6 +19,7 @@
 raw/        -> Inbox: drop messy notes, transcripts, or clips here
 wiki/       -> Living topic pages (one topic per kebab-case file) + flat wiki/index.md
 projects/   -> Active work: projects/<slug>/README.md (Decisions & Open Questions)
+               Optional: projects/<slug>/adr/ for Architecture Decision Records
 archive/    -> Immutable originals (YYYY-MM-DD-<slug>.md), never edited or deleted
 prompts/    -> Versioned Markdown instructions any AI agent can run
 ```
@@ -166,12 +167,17 @@ The commit message would be: `longmind: process 1 raw note -> created 1, updated
 | [`prompts/query.md`](./prompts/query.md) | Answer questions from the vault with citations. |
 | [`prompts/lint.md`](./prompts/lint.md) | Audit links, the index, sources, and the `raw/` backlog. |
 | [`prompts/upgrade-check.md`](./prompts/upgrade-check.md) | Check for template updates and propose an opt-in upgrade. |
+| [`prompts/adr.md`](./prompts/adr.md) | Record, publish, and consult optional per-project Architecture Decision Records. |
 
 See [`prompts/README.md`](./prompts/README.md) for the shared prompt structure and global rules.
 
+### Architecture Decision Records (optional)
+
+Coding agents working on a software project can keep formal Architecture Decision Records in the vault. An agent writes a Nygard-style ADR capture to `raw/YYYY-MM-DD-adr-<project-slug>-<slug>.md`, and the next processing pass publishes it as `projects/<project-slug>/adr/YYYY-MM-DD-<slug>.md`, updates that project's ADR index and activity log, handles superseding, and archives the capture. At the start of a coding session, agents read the project's ADR index and any pending ADR captures in `raw/`. Projects that do not use ADRs need no changes. See [`prompts/adr.md`](./prompts/adr.md).
+
 ## Versioning and safe upgrades
 
-- The template version is the single line in [`VERSION`](./VERSION) (currently `1.0.0`). Changes are listed in [`CHANGELOG.md`](./CHANGELOG.md).
+- The template version is the single line in [`VERSION`](./VERSION) (currently `1.1.0`). Changes are listed in [`CHANGELOG.md`](./CHANGELOG.md).
 - Versions follow Semantic Versioning:
   - **MAJOR**: a breaking change to the vault contract.
   - **MINOR**: a backward-compatible new prompt or convention.

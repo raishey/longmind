@@ -1,4 +1,4 @@
-<!-- longmind-prompt: upgrade-check | version: 1.0.0 -->
+<!-- longmind-prompt: upgrade-check | version: 1.1.0 -->
 # Upgrade Check
 
 Check whether a newer Longmind template version exists and, only if the owner agrees, propose an upgrade as a pull request.
