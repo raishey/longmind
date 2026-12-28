@@ -5,17 +5,21 @@ All notable changes to the Longmind template are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.1.0] - 2026-12-26
+## [1.1.0] - 2026-12-27
 
 ### Added
 
-- Optional per-project Architecture Decision Records (ADRs) for coding agents, using the existing `raw/` → processing → `archive/` flow.
-- New prompt `prompts/adr.md`: vault layout for `projects/<project-slug>/adr/`, the ADR capture format `raw/YYYY-MM-DD-adr-<project-slug>-<slug>.md`, the Nygard-style template, the threshold for when to record an ADR, session-start retrieval, the superseding protocol, the index and activity log formats, and a copy-pasteable `AGENTS.md` block for code repositories.
-- `CONVENTIONS.md` §6 documents the optional `projects/<project-slug>/adr/` folder: published `YYYY-MM-DD-<slug>.md` ADRs, `index.md` (`<!-- ADRS_START -->` / `<!-- ADRS_END -->`), and the append-only `log.md`.
-- `prompts/process.md` publishes ADR captures to `projects/<project-slug>/adr/YYYY-MM-DD-<slug>.md`, keeping the exact filename and Nygard sections, adding the `## Sources` footer, updating the ADR index and project `README.md` link, updating superseded ADRs, appending to `adr/log.md`, cross-linking related wiki pages, and archiving the capture.
-- `prompts/lint.md` adds an ADR check (index parity, project `README.md` link, superseding links) and exempts `adr/index.md` and `adr/log.md` from the `## Sources` requirement.
-- `prompts/query.md` checks a project's ADR index, relevant `Accepted` ADRs, and pending ADR captures when answering project or technical questions.
-- ADR intent rows in `AGENTS.md` and `prompts/README.md`, a short note on ADR captures in `prompts/capture.md`, and a short description in `README.md`.
+- Optional per-project Architecture Decision Records (ADRs) for coding agents, routed through the existing `raw/` → processing → `archive/` pipeline.
+- New prompt `prompts/adr.md`: optional `projects/<project-slug>/adr/` layout, `raw/YYYY-MM-DD-adr-<project-slug>-<slug>.md` capture format, Nygard-style template (zero YAML frontmatter), recording threshold litmus test, session-start retrieval (`adr/index.md` + pending `raw/` ADR captures), superseding and deprecation (`**Deprecates:**`) protocols, `// adr: see YYYY-MM-DD-slug` code-boundary pointers, index and activity log formats, and a copy-pasteable `AGENTS.md` snippet for code repositories.
+- Longmind logo mark in `README.md`.
+
+### Changed
+
+- `CONVENTIONS.md` §6 documents the optional `projects/<project-slug>/adr/` folder (`YYYY-MM-DD-<slug>.md` ADRs, `index.md` with `<!-- ADRS_START -->` / `<!-- ADRS_END -->`, and append-only `log.md`).
+- `prompts/process.md` promotes ADR captures to `projects/<project-slug>/adr/YYYY-MM-DD-<slug>.md` verbatim (preserving date/slug and Nygard sections), appends `## Sources`, updates `adr/index.md` and the project `README.md` link, handles superseding and deprecation, appends to `adr/log.md`, cross-links related `wiki/` pages, and archives the original byte-for-byte.
+- `prompts/lint.md` adds ADR checks (index parity, project `README.md` link, superseding links) and exempts `adr/index.md` and `adr/log.md` from the `## Sources` requirement.
+- `prompts/query.md` checks a project's ADR index, relevant `Accepted` ADRs, and pending `raw/` ADR captures when answering project or technical questions.
+- `AGENTS.md`, `prompts/README.md`, `prompts/capture.md`, and `README.md` add ADR intent rows and guidance; `VERSION` and template/prompt headers bump to `1.1.0`.
 
 ### Compatibility
 
