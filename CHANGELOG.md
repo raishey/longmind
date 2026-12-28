@@ -21,6 +21,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `prompts/query.md` checks a project's ADR index, relevant `Accepted` ADRs, and pending `raw/` ADR captures when answering project or technical questions.
 - `AGENTS.md`, `prompts/README.md`, `prompts/capture.md`, and `README.md` add ADR intent rows and guidance; `VERSION` and template/prompt headers bump to `1.1.0`.
 
+### Fixed
+
+- Picture and attachment links no longer break when a note moves from `raw/` to `archive/`. `prompts/capture.md` now links them as `../raw/assets/<file>`, `CONVENTIONS.md` documents that path, and `prompts/process.md` keeps files in `raw/assets/` in place. Notes archived earlier keep their old links; for notes still in `raw/`, change `./assets/` to `../raw/assets/` before processing.
+
 ### Compatibility
 
 - Backward-compatible MINOR release. Existing vaults keep working unchanged; the `adr/` folder is created only when a project's first ADR capture is processed.
